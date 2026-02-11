@@ -1,0 +1,17 @@
+---
+- name: Playbook with Variables
+  hosts: server1
+  become: true
+  vars_files:
+    - vars.yml
+  tasks:
+    - name: Ensure web package is installed
+      apt:
+        name: "{{ web_pkg }}"
+        state: present
+  handlers:
+    - name: Restart Nginx
+      service:
+        name: "{{ web_service }}"
+        state: restarted
+
